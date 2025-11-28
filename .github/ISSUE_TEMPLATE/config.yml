@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Discussion Forum
+    url: https://github.com/your-username/zfs-status-panel/discussions
+    about: Ask questions, share ideas, and discuss ZFS Status Panel
+  - name: 📖 Documentation
+    url: https://github.com/your-username/zfs-status-panel/blob/main/.github/README.md
+    about: Check the comprehensive documentation
+  - name: 🐛 Security Issue
+    url: https://github.com/your-username/zfs-status-panel/security/advisories
+    about: Report security vulnerabilities privately
