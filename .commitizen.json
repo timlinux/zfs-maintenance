@@ -1,0 +1,94 @@
+{
+  "name": "conventional_commits",
+  "version": "0.1.0",
+  "version_files": [
+    "flake.nix",
+    "main.go"
+  ],
+  "style": [
+    [
+      "qn",
+      "What is the type of this change?"
+    ],
+    [
+      "feat",
+      "✨ A new feature"
+    ],
+    [
+      "fix",
+      "🐛 A bug fix"
+    ],
+    [
+      "docs",
+      "📚 Documentation only changes"
+    ],
+    [
+      "style",
+      "💎 Changes that do not affect the meaning of the code (formatting, etc)"
+    ],
+    [
+      "refactor",
+      "♻️ A code change that neither fixes a bug nor adds a feature"
+    ],
+    [
+      "perf",
+      "⚡️ A code change that improves performance"
+    ],
+    [
+      "test",
+      "🧪 Adding missing tests or correcting existing tests"
+    ],
+    [
+      "chore",
+      "🔧 Changes to the build process or auxiliary tools"
+    ],
+    [
+      "ci",
+      "🔄 Changes to CI configuration files and scripts"
+    ],
+    [
+      "build",
+      "📦 Changes that affect the build system or dependencies"
+    ],
+    [
+      "revert",
+      "⏪ Reverts a previous commit"
+    ]
+  ],
+  "info": {
+    "scopes": [
+      "ui",
+      "zfs",
+      "maintenance",
+      "docs",
+      "config",
+      "ci",
+      "deps",
+      "security",
+      "nix"
+    ]
+  },
+  "commit_parser": "^(build|ci|docs|feat|fix|perf|refactor|style|test|chore|revert)(\\([a-z \\-]+\\))?(!)?:( [a-z].+)",
+  "version_parser": "(?P<version>([0-9]+)\\.([0-9]+)\\.([0-9]+))",
+  "change_type_order": [
+    "BREAKING CHANGE",
+    "feat",
+    "fix",
+    "refactor",
+    "perf"
+  ],
+  "changelog_pattern": "^(build|ci|docs|feat|fix|perf|refactor|style|test|chore|revert)(\\([a-z \\-]+\\))?(!)?:",
+  "change_type_map": {
+    "feat": "✨ Features",
+    "fix": "🐛 Bug Fixes",
+    "refactor": "♻️ Code Refactoring",
+    "perf": "⚡️ Performance Improvements",
+    "build": "📦 Build System",
+    "ci": "🔄 Continuous Integration",
+    "docs": "📚 Documentation",
+    "style": "💎 Code Style",
+    "test": "🧪 Tests",
+    "chore": "🔧 Maintenance",
+    "revert": "⏪ Reverts"
+  }
+}

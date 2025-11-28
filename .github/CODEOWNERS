@@ -1,0 +1,39 @@
+# Code owners for ZFS Status Panel
+# https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/about-code-owners
+
+# Global code owners - all files
+* @your-username
+
+# Go source code
+*.go @your-username
+go.mod @your-username
+go.sum @your-username
+
+# Nix configuration
+*.nix @your-username
+flake.lock @your-username
+
+# GitHub workflows and configuration
+.github/ @your-username
+
+# Documentation
+*.md @your-username
+.github/docs/ @your-username
+
+# Security and quality configurations
+.pre-commit-config.yaml @your-username
+.golangci.yml @your-username
+.secrets.baseline @your-username
+
+# Build and deployment
+Makefile @your-username
+Dockerfile @your-username
+
+# Scripts
+scripts/ @your-username
+
+# Configuration files
+*.toml @your-username
+*.json @your-username
+*.yml @your-username
+*.yaml @your-username

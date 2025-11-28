@@ -8,12 +8,12 @@
 ███████╗██║     ███████║    ███████║   ██║   ██║  ██║   ██║   ╚██████╔╝███████║
 ╚══════╝╚═╝     ╚══════╝    ╚══════╝   ╚═╝   ╚═╝  ╚═╝   ╚═╝    ╚═════╝ ╚══════╝
 
-██████╗  █████╗ ███████╗██╗  ██╗██████╗  ██████╗  █████╗ ██████╗ ██████╗ 
+██████╗  █████╗ ███████╗██╗  ██╗██████╗  ██████╗  █████╗ ██████╗ ██████╗
 ██╔══██╗██╔══██╗██╔════╝██║  ██║██╔══██╗██╔═══██╗██╔══██╗██╔══██╗██╔══██╗
 ██║  ██║███████║███████╗███████║██████╔╝██║   ██║███████║██████╔╝██║  ██║
 ██║  ██║██╔══██║╚════██║██╔══██║██╔══██╗██║   ██║██╔══██║██╔══██╗██║  ██║
 ██████╔╝██║  ██║███████║██║  ██║██████╔╝╚██████╔╝██║  ██║██║  ██║██████╔╝
-╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ 
+╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝
 ```
 
 > **Monitor. Maintain. Master your ZFS infrastructure.**
@@ -67,15 +67,19 @@ sudo ./build/zfs-status-panel
 ## 🎨 Interface Overview
 
 ### 📈 **Overview Tab**
+
 System-wide health summary with pool status, I/O statistics, and recent activity indicators.
 
-### 🏊 **Pools Tab** 
+### 🏊 **Pools Tab**
+
 Interactive pool management with capacity usage, device health, scrub status, and maintenance controls.
 
 ### 📁 **Filesystems Tab**
+
 Complete dataset overview showing usage statistics, mount points, and available space.
 
 ### 🔧 **Maintenance Tab**
+
 Centralized maintenance operations with scrub management, trim scheduling, and health monitoring.
 
 ---

@@ -23,27 +23,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        
+
       - name: Setup Pages
         uses: actions/configure-pages@v3
-        
+
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
           node-version: '18'
-          
+
       - name: Install dependencies
         run: |
           npm install -g @marp-team/marp-cli
-          
+
       - name: Build documentation site
         run: |
           mkdir -p _site
-          
+
           # Copy main documentation
           cp .github/README.md _site/index.md
           cp .github/docs/DETAILS.md _site/details.md
-          
+
           # Create a simple HTML wrapper
           cat > _site/index.html << 'EOF'
           <!DOCTYPE html>
@@ -85,7 +85,7 @@ jobs:
           </body>
           </html>
           EOF
-          
+
           # Create details page
           cat > _site/details.html << 'EOF'
           <!DOCTYPE html>

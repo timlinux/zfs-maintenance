@@ -1,12 +1,15 @@
+// Copyright (c) 2025 ZFS Status Panel Contributors
+
 package ui
 
 import (
 	"time"
 
-	"github.com/charmbracelet/bubbles/table"
-	tea "github.com/charmbracelet/bubbletea"
 	"zfs-status-panel/internal/models"
 	"zfs-status-panel/internal/zfs"
+
+	"github.com/charmbracelet/bubbles/table"
+	tea "github.com/charmbracelet/bubbletea"
 )
 
 type tab int

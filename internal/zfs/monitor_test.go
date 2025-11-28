@@ -1,3 +1,5 @@
+// Copyright (c) 2025 ZFS Status Panel Contributors
+
 package zfs
 
 import (
@@ -13,7 +15,7 @@ func TestMonitor(t *testing.T) {
 
 func TestParseSize(t *testing.T) {
 	monitor := NewMonitor()
-	
+
 	tests := []struct {
 		input    string
 		expected uint64
@@ -27,7 +29,7 @@ func TestParseSize(t *testing.T) {
 		{"-", 0},
 		{"", 0},
 	}
-	
+
 	for _, test := range tests {
 		result := monitor.parseSize(test.input)
 		if result != test.expected {

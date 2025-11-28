@@ -1,3 +1,5 @@
+// Copyright (c) 2025 ZFS Status Panel Contributors
+
 package main
 
 import (
@@ -5,8 +7,9 @@ import (
 	"log"
 	"os"
 
-	tea "github.com/charmbracelet/bubbletea"
 	"zfs-status-panel/internal/ui"
+
+	tea "github.com/charmbracelet/bubbletea"
 )
 
 func main() {

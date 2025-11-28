@@ -1,0 +1,210 @@
+repos:
+  # General file checks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.4.0
+    hooks:
+      - id: trailing-whitespace
+        name: 'Trim Trailing Whitespace'
+        description: 'Trim trailing whitespace from files'
+      - id: end-of-file-fixer
+        name: 'Fix End of Files'
+        description: 'Ensure files end with newline'
+      - id: check-merge-conflict
+        name: 'Check Merge Conflicts'
+        description: 'Check for merge conflict markers'
+      - id: check-added-large-files
+        name: 'Check Large Files'
+        description: 'Check for large files'
+        args: ['--maxkb=1000']
+      - id: check-yaml
+        name: 'Check YAML'
+        description: 'Validate YAML syntax'
+      - id: check-toml
+        name: 'Check TOML'
+        description: 'Validate TOML syntax'
+      - id: check-json
+        name: 'Check JSON'
+        description: 'Validate JSON syntax'
+      - id: check-case-conflict
+        name: 'Check Case Conflicts'
+        description: 'Check for case conflicts in filenames'
+      - id: check-executables-have-shebangs
+        name: 'Check Shebangs'
+        description: 'Check executable files have shebangs'
+      - id: check-shebang-scripts-are-executable
+        name: 'Check Executable Scripts'
+        description: 'Check shebang scripts are executable'
+
+  # Security scanning
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.4.0
+    hooks:
+      - id: detect-secrets
+        name: 'Detect Secrets'
+        description: 'Scan for secrets in code'
+        exclude: .*/tests/.*|.*test.*
+        args: ['--baseline', '.secrets.baseline']
+
+  # Markdown and documentation
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.37.0
+    hooks:
+      - id: markdownlint
+        name: 'Markdown Lint'
+        description: 'Lint Markdown files'
+        args: [--fix]
+
+  # Spell checking (using local system tool)
+  - repo: local
+    hooks:
+      - id: typos
+        name: 'Spell Check'
+        description: 'Check spelling in source code and documentation'
+        entry: typos
+        language: system
+        args: [--format=brief]
+        types: [text]
+
+  # Git commit message validation
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v3.0.0
+    hooks:
+      - id: conventional-pre-commit
+        name: 'Conventional Commits'
+        description: 'Validate commit message format'
+        stages: [commit-msg]
+
+  # Nix formatting (using local system tool)
+  - repo: local
+    hooks:
+      - id: nixpkgs-fmt
+        name: 'Nix Format'
+        description: 'Format Nix files'
+        entry: nixpkgs-fmt
+        language: system
+        files: \.nix$
+
+  # Shell script validation (using local system tool)
+  - repo: local
+    hooks:
+      - id: shellcheck
+        name: 'Shell Check'
+        description: 'Lint shell scripts'
+        entry: shellcheck
+        language: system
+        types: [shell]
+
+  # Local hooks for Go and custom checks
+  - repo: local
+    hooks:
+      # Go formatting and linting
+      - id: go-fmt
+        name: 'Go Format'
+        entry: gofmt
+        language: system
+        args: [-w]
+        types: [go]
+
+      - id: go-imports
+        name: 'Go Imports'
+        entry: goimports
+        language: system
+        args: [-w]
+        types: [go]
+
+      - id: go-vet
+        name: 'Go Vet'
+        entry: go
+        language: system
+        args: [vet, ./...]
+        types: [go]
+        pass_filenames: false
+
+      - id: go-mod-tidy
+        name: 'Go Mod Tidy'
+        entry: go
+        language: system
+        args: [mod, tidy]
+        files: go\.mod$
+        pass_filenames: false
+
+      - id: go-test
+        name: 'Go Test'
+        entry: go
+        language: system
+        args: [test, ./...]
+        types: [go]
+        pass_filenames: false
+
+      - id: golangci-lint
+        name: 'GolangCI Lint'
+        entry: golangci-lint
+        language: system
+        args: [run]
+        types: [go]
+        pass_filenames: false
+
+      # Security checks
+      - id: gosec-scan
+        name: 'Go Security Scan'
+        description: 'Scan Go code for security issues'
+        entry: gosec
+        language: system
+        types: [go]
+        args: [-quiet, ./...]
+        pass_filenames: false
+
+      # License header validation
+      - id: check-license-headers
+        name: 'Check License Headers'
+        description: 'Ensure Go files have license headers'
+        entry: scripts/check-license-headers.sh
+        language: script
+        types: [go]
+
+      # File permissions
+      - id: check-file-permissions
+        name: 'Check File Permissions'
+        description: 'Ensure proper file permissions'
+        entry: scripts/check-permissions.sh
+        language: script
+        pass_filenames: false
+
+      # Go module checks
+      - id: go-no-replacement
+        name: 'Go No Replacement'
+        description: 'Ensure no replace directives in go.mod'
+        entry: scripts/check-go-mod.sh
+        language: script
+        files: go\.mod$
+
+      - id: go-mod-version
+        name: 'Go Module Version Check'
+        description: 'Check Go version consistency'
+        entry: scripts/check-go-version.sh
+        language: script
+        files: go\.mod$|flake\.nix$
+
+      # Documentation checks
+      - id: check-links
+        name: 'Check Links'
+        description: 'Validate links in documentation'
+        entry: scripts/check-links.sh
+        language: script
+        files: \.md$
+        pass_filenames: false
+
+# Global configuration
+default_stages: [pre-commit]
+
+ci:
+  autofix_commit_msg: |
+    [pre-commit.ci] auto fixes from pre-commit hooks
+
+    for more information, see https://pre-commit.ci
+  autofix_prs: true
+  autoupdate_branch: ''
+  autoupdate_commit_msg: '[pre-commit.ci] pre-commit autoupdate'
+  autoupdate_schedule: weekly
+  skip: [go-test, gosec-scan]
+  submodules: false

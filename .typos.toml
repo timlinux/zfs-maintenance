@@ -1,0 +1,118 @@
+[default]
+# Extend identifiers / words to be ignored
+extend-ignore-identifiers-re = [
+    # Ignore ZFS-specific terms
+    "zfs.*",
+    "zpool.*",
+    "vdev.*",
+    "RAID.*",
+    "raidz.*",
+    # Ignore common abbreviations
+    "nvme.*",
+    "eui.*",
+    "cksum.*",
+    # Ignore hex strings and device identifiers
+    "[a-fA-F0-9]{8,}",
+    # Ignore variable names that might look like typos
+    "writeBW",
+    "readBW",
+    "alloc",
+    "avail",
+    "bubbletea",
+    "lipgloss",
+]
+
+extend-ignore-words-re = [
+    # Technical terms
+    "dedupe",
+    "deduplication",
+    "filesystem",
+    "filesystems",
+    "unmount",
+    "remount",
+    # Command names
+    "iostat",
+    "scrub",
+    "trim",
+    "goimports",
+    "golangci",
+    "nixpkgs",
+    # Variable naming conventions
+    "struct",
+    "func",
+    "var",
+    "const",
+]
+
+[default.extend-words]
+# Common technical misspellings to correct
+analysed = "analyzed"
+behaviour = "behavior"
+colour = "color"
+customise = "customize"
+licence = "license"
+realise = "realize"
+
+[files]
+# Ignore these file types and paths
+
+# Ignore these file types and paths
+extend-exclude = [
+    "*.sum",
+    "*.lock",
+    "*.log",
+    "go.mod",
+    "go.sum",
+    "flake.lock",
+    ".git/**",
+    "build/**",
+    "dist/**",
+    "vendor/**",
+    "result*/**",
+    # Generated files
+    "coverage.out",
+    "coverage.html",
+]
+
+[type.go]
+# Go-specific configuration
+extend-glob = ["*.go"]
+extend-ignore-identifiers-re = [
+    # Go-specific terms that might be flagged
+    "func",
+    "struct",
+    "interface",
+    "chan",
+    "goroutine",
+    "golang",
+    # Package names
+    "fmt",
+    "ctx",
+    "err",
+    # Common Go variable patterns
+    "[a-z]+Ctx",
+    "[a-z]+Err",
+    "[a-z]+ID",
+    "ID[A-Z].*",
+]
+
+[type.markdown]
+# Markdown-specific configuration
+extend-glob = ["*.md"]
+extend-ignore-identifiers-re = [
+    # Code blocks and technical references
+    "```.*```",
+    "`[^`]*`",
+    # URLs and links
+    "https?://[^\\s]*",
+    "github\\.com/[^\\s]*",
+    # Common markdown/technical abbreviations
+    "README",
+    "TODO",
+    "FIXME",
+    "APIs",
+    "CLI",
+    "UI",
+    "UX",
+    "OS",
+]

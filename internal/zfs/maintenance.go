@@ -1,3 +1,5 @@
+// Copyright (c) 2025 ZFS Status Panel Contributors
+
 package zfs
 
 import (

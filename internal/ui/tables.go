@@ -1,11 +1,14 @@
+// Copyright (c) 2025 ZFS Status Panel Contributors
+
 package ui
 
 import (
 	"fmt"
 	"strings"
 
-	"github.com/charmbracelet/bubbles/table"
 	"zfs-status-panel/internal/models"
+
+	"github.com/charmbracelet/bubbles/table"
 )
 
 func (m *Model) updatePoolTable() {

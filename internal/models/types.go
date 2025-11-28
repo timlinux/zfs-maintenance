@@ -1,3 +1,5 @@
+// Copyright (c) 2025 ZFS Status Panel Contributors
+
 package models
 
 import "time"
@@ -22,13 +24,13 @@ const (
 )
 
 type Pool struct {
-	Name         string      `json:"name"`
-	Status       PoolStatus  `json:"status"`
-	Capacity     Capacity    `json:"capacity"`
-	Health       Health      `json:"health"`
-	Scrub        ScrubInfo   `json:"scrub"`
-	Devices      []Device    `json:"devices"`
-	LastUpdated  time.Time   `json:"last_updated"`
+	Name        string     `json:"name"`
+	Status      PoolStatus `json:"status"`
+	Capacity    Capacity   `json:"capacity"`
+	Health      Health     `json:"health"`
+	Scrub       ScrubInfo  `json:"scrub"`
+	Devices     []Device   `json:"devices"`
+	LastUpdated time.Time  `json:"last_updated"`
 }
 
 type Capacity struct {
@@ -45,13 +47,13 @@ type Health struct {
 }
 
 type ScrubInfo struct {
-	Status      ScrubStatus `json:"status"`
-	Progress    float64     `json:"progress"`
-	Repaired    uint64      `json:"repaired"`
-	StartTime   *time.Time  `json:"start_time"`
-	EndTime     *time.Time  `json:"end_time"`
-	Duration    string      `json:"duration"`
-	NextScrub   *time.Time  `json:"next_scrub"`
+	Status    ScrubStatus `json:"status"`
+	Progress  float64     `json:"progress"`
+	Repaired  uint64      `json:"repaired"`
+	StartTime *time.Time  `json:"start_time"`
+	EndTime   *time.Time  `json:"end_time"`
+	Duration  string      `json:"duration"`
+	NextScrub *time.Time  `json:"next_scrub"`
 }
 
 type Device struct {

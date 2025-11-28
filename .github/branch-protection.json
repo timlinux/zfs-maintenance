@@ -1,0 +1,124 @@
+{
+  "protection_rules": {
+    "main": {
+      "required_status_checks": {
+        "strict": true,
+        "contexts": [
+          "PR Quality Gate",
+          "Pre-commit Quality Checks",
+          "Go Quality & Security (1.21)",
+          "Go Quality & Security (1.22)",
+          "License Compliance",
+          "Documentation Quality",
+          "Build Verification (ubuntu-latest)",
+          "Build Verification (macos-latest)",
+          "Nix Build Check",
+          "Security Scanning"
+        ]
+      },
+      "enforce_admins": false,
+      "required_pull_request_reviews": {
+        "required_approving_review_count": 1,
+        "dismiss_stale_reviews": true,
+        "require_code_owner_reviews": false,
+        "require_last_push_approval": false
+      },
+      "restrictions": null,
+      "allow_force_pushes": false,
+      "allow_deletions": false,
+      "block_creations": false
+    },
+    "develop": {
+      "required_status_checks": {
+        "strict": true,
+        "contexts": [
+          "PR Quality Gate",
+          "Pre-commit Quality Checks",
+          "Go Quality & Security (1.21)",
+          "License Compliance",
+          "Build Verification (ubuntu-latest)"
+        ]
+      },
+      "enforce_admins": false,
+      "required_pull_request_reviews": {
+        "required_approving_review_count": 1,
+        "dismiss_stale_reviews": false,
+        "require_code_owner_reviews": false,
+        "require_last_push_approval": false
+      },
+      "restrictions": null,
+      "allow_force_pushes": false,
+      "allow_deletions": false,
+      "block_creations": false
+    }
+  },
+  "setup_instructions": {
+    "description": "Branch protection rules configuration for ZFS Status Panel repository",
+    "manual_setup": [
+      "1. Go to Settings > Branches in your GitHub repository",
+      "2. Click 'Add rule' for each branch (main, develop)",
+      "3. Configure the following settings based on the protection_rules above:",
+      "   - Require a pull request before merging",
+      "   - Require status checks to pass before merging",
+      "   - Require branches to be up to date before merging",
+      "   - Include administrators (optional)",
+      "4. Add the required status checks listed in 'contexts' array",
+      "5. Save the branch protection rule"
+    ],
+    "automation_setup": [
+      "Use GitHub API or terraform-provider-github to automate setup:",
+      "resource \"github_branch_protection\" \"main\" {",
+      "  repository_id = github_repository.repo.node_id",
+      "  pattern = \"main\"",
+      "  required_status_checks {",
+      "    strict = true",
+      "    contexts = var.required_checks_main",
+      "  }",
+      "  required_pull_request_reviews {",
+      "    required_approving_review_count = 1",
+      "    dismiss_stale_reviews = true",
+      "  }",
+      "}"
+    ],
+    "cli_setup": [
+      "Using GitHub CLI (gh):",
+      "gh api repos/OWNER/REPO/branches/main/protection \\",
+      "  --method PUT \\",
+      "  --input branch-protection.json"
+    ]
+  },
+  "quality_requirements": {
+    "description": "All PRs must pass these quality gates before merging",
+    "checks": {
+      "code_quality": [
+        "Go formatting (gofmt, goimports)",
+        "Go linting (golangci-lint with 30+ linters)",
+        "Go static analysis (go vet)",
+        "Pre-commit hooks (40+ checks)"
+      ],
+      "security": [
+        "Go security scanning (gosec)",
+        "Dependency vulnerability scanning (trivy)",
+        "Secret detection (detect-secrets)",
+        "License compliance verification"
+      ],
+      "testing": [
+        "Unit tests with race detection",
+        "Test coverage reporting",
+        "Cross-platform build verification",
+        "Nix build verification"
+      ],
+      "documentation": [
+        "Markdown linting",
+        "Spell checking (typos)",
+        "Link validation",
+        "License header verification"
+      ]
+    },
+    "coverage_requirements": {
+      "minimum_coverage": "80%",
+      "coverage_reporting": "codecov.io",
+      "coverage_enforcement": "soft (warning only)"
+    }
+  }
+}

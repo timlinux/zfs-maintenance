@@ -1,11 +1,14 @@
+// Copyright (c) 2025 ZFS Status Panel Contributors
+
 package ui
 
 import (
 	"fmt"
 	"strings"
 
-	"github.com/charmbracelet/lipgloss"
 	"zfs-status-panel/internal/models"
+
+	"github.com/charmbracelet/lipgloss"
 )
 
 var (
@@ -75,11 +78,11 @@ func (m Model) renderTabs() string {
 
 func (m Model) renderContent() string {
 	if m.loading {
-		return borderStyle.Width(m.width-4).Height(m.height-8).Render("Loading ZFS data...")
+		return borderStyle.Width(m.width - 4).Height(m.height - 8).Render("Loading ZFS data...")
 	}
 
 	if m.error != "" {
-		return borderStyle.Width(m.width-4).Height(m.height-8).Render(
+		return borderStyle.Width(m.width - 4).Height(m.height - 8).Render(
 			errorStyle.Render("Error: ") + m.error)
 	}
 
@@ -99,11 +102,11 @@ func (m Model) renderContent() string {
 
 func (m Model) renderOverview() string {
 	if m.systemInfo == nil {
-		return borderStyle.Width(m.width-4).Height(m.height-8).Render("No data available")
+		return borderStyle.Width(m.width - 4).Height(m.height - 8).Render("No data available")
 	}
 
 	var content strings.Builder
-	
+
 	content.WriteString(titleStyle.Render("ZFS System Overview"))
 	content.WriteString("\n\n")
 
@@ -159,40 +162,40 @@ func (m Model) renderOverview() string {
 		}
 	}
 
-	return borderStyle.Width(m.width-4).Height(m.height-8).Render(content.String())
+	return borderStyle.Width(m.width - 4).Height(m.height - 8).Render(content.String())
 }
 
 func (m Model) renderPools() string {
 	var content strings.Builder
-	
+
 	content.WriteString(titleStyle.Render("ZFS Pools"))
 	content.WriteString("\n\n")
 	content.WriteString(infoStyle.Render("Use 's' to start scrub, 't' to trim selected pool"))
 	content.WriteString("\n\n")
 	content.WriteString(m.poolTable.View())
 
-	return borderStyle.Width(m.width-4).Height(m.height-8).Render(content.String())
+	return borderStyle.Width(m.width - 4).Height(m.height - 8).Render(content.String())
 }
 
 func (m Model) renderFilesystems() string {
 	var content strings.Builder
-	
+
 	content.WriteString(titleStyle.Render("ZFS Filesystems"))
 	content.WriteString("\n\n")
 	content.WriteString(m.fsTable.View())
 
-	return borderStyle.Width(m.width-4).Height(m.height-8).Render(content.String())
+	return borderStyle.Width(m.width - 4).Height(m.height - 8).Render(content.String())
 }
 
 func (m Model) renderMaintenance() string {
 	var content strings.Builder
-	
+
 	content.WriteString(titleStyle.Render("ZFS Maintenance"))
 	content.WriteString("\n\n")
 
 	if m.systemInfo == nil || len(m.systemInfo.Pools) == 0 {
 		content.WriteString("No pools available for maintenance")
-		return borderStyle.Width(m.width-4).Height(m.height-8).Render(content.String())
+		return borderStyle.Width(m.width - 4).Height(m.height - 8).Render(content.String())
 	}
 
 	content.WriteString("Available Maintenance Operations:\n\n")
@@ -200,12 +203,12 @@ func (m Model) renderMaintenance() string {
 	for i, pool := range m.systemInfo.Pools {
 		content.WriteString(fmt.Sprintf("%d. Pool: %s\n", i+1, pool.Name))
 		content.WriteString(fmt.Sprintf("   Status: %s\n", string(pool.Status)))
-		
+
 		switch pool.Scrub.Status {
 		case models.ScrubNone:
 			content.WriteString("   Scrub: " + infoStyle.Render("Available") + "\n")
 		case models.ScrubInProgress:
-			content.WriteString(fmt.Sprintf("   Scrub: %s (%.1f%%)\n", 
+			content.WriteString(fmt.Sprintf("   Scrub: %s (%.1f%%)\n",
 				warningStyle.Render("In Progress"), pool.Scrub.Progress))
 		case models.ScrubCompleted:
 			content.WriteString("   Scrub: " + successStyle.Render("Completed") + "\n")
@@ -226,12 +229,12 @@ func (m Model) renderMaintenance() string {
 	content.WriteString("  t - Trim selected pool\n")
 	content.WriteString("  r - Refresh data\n")
 
-	return borderStyle.Width(m.width-4).Height(m.height-8).Render(content.String())
+	return borderStyle.Width(m.width - 4).Height(m.height - 8).Render(content.String())
 }
 
 func (m Model) renderFooter() string {
 	left := "ZFS Status Panel v0.1.0"
-	
+
 	var right string
 	if !m.lastUpdate.IsZero() {
 		right = fmt.Sprintf("Updated: %s", m.lastUpdate.Format("15:04:05"))
