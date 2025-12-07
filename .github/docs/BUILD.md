@@ -6,21 +6,33 @@ This document explains the various ways to build the ZFS Status Panel applicatio
 
 ### 1. Nix Build (Recommended)
 
-The cleanest and most reproducible way to build the application:
+Multiple Nix build methods available:
 
 ```bash
-# Direct Nix command
+# Method 1: Local build to ./build/ directory (recommended for development)
 nix run .#build
+sudo ./build/zfs-status-panel
 
-# Or via Make
+# Method 2: Build and run Nix package directly
+nix run
+# Note: Requires sudo for ZFS access
+
+# Method 3: Build Nix package for distribution
+nix build
+sudo ./result/bin/zfs-status-panel
+
+# Method 4: Via Make wrapper
 make nix-build
+sudo ./build/zfs-status-panel
 ```
 
 **Features:**
+
 - ✅ Reproducible builds across environments
 - ✅ Automatic dependency management
 - ✅ Isolated build environment
 - ✅ No system dependencies required
+- ✅ Multiple deployment options
 
 ### 2. Standard Go Build
 
@@ -36,6 +48,7 @@ go build -o build/zfs-status-panel .
 ```
 
 **Requirements:**
+
 - Go 1.21+ installed
 - GCC compiler (for CGO)
 - ZFS development headers (if using ZFS-specific features)
@@ -53,6 +66,7 @@ make dev
 ```
 
 Inside the development shell:
+
 ```bash
 # Run directly
 go run .
@@ -73,6 +87,7 @@ build/zfs-status-panel
 ```
 
 **Binary Information:**
+
 - **Size**: ~5.3MB (statically linked)
 - **Target**: Native architecture (linux/amd64, linux/arm64, etc.)
 - **Dependencies**: Minimal (Go runtime + libc)
@@ -112,16 +127,19 @@ rm -rf build/
 ### Go Build Flags
 
 The default build uses:
+
 ```bash
 go build -o build/zfs-status-panel .
 ```
 
 For optimized production builds:
+
 ```bash
 go build -ldflags="-s -w" -o build/zfs-status-panel .
 ```
 
 Build flags:
+
 - `-s`: Strip symbol table and debug info
 - `-w`: Strip DWARF debug info
 - `-trimpath`: Remove file system paths from executable
@@ -131,6 +149,7 @@ Build flags:
 The Nix build is defined in `flake.nix` and can be customized by modifying the `apps.build` section.
 
 Current configuration:
+
 - Uses official Go from nixpkgs
 - Includes GCC and pkg-config
 - Sets up proper PATH and CGO environment
@@ -156,6 +175,7 @@ go test ./...
 ### Common Build Issues
 
 1. **"gcc not found"**
+
    ```bash
    # Solution: Use Nix build or install build tools
    nix run .#build  # Recommended
@@ -164,6 +184,7 @@ go test ./...
    ```
 
 2. **"zfs headers not found"**
+
    ```bash
    # Solution: Install ZFS development packages
    sudo apt-get install libzfs-dev zfsutils-linux  # Ubuntu/Debian
@@ -171,12 +192,14 @@ go test ./...
    ```
 
 3. **"permission denied when running"**
+
    ```bash
    # Solution: Run with appropriate permissions
    sudo ./build/zfs-status-panel
    ```
 
 4. **"module not found" errors**
+
    ```bash
    # Solution: Ensure Go modules are properly initialized
    go mod tidy

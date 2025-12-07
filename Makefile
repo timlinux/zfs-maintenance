@@ -1,10 +1,14 @@
-.PHONY: build run test clean install dev format lint deps pre-commit-install pre-commit-run coverage security
+.PHONY: build run test clean install dev format lint deps pre-commit-install pre-commit-run coverage security nix-build
 
 BINARY_NAME=zfs-status-panel
 BUILD_DIR=build
 
 build:
+	mkdir -p $(BUILD_DIR)
 	go build -o $(BUILD_DIR)/$(BINARY_NAME) .
+
+nix-build:
+	nix run .#build
 
 run:
 	go run .

@@ -9,17 +9,14 @@ generate_toc() {
     local file="$1"
     local toc=""
     local in_code_block=false
-    local code_block_type=""
 
     while IFS= read -r line; do
         # Check for code block boundaries
-        if [[ "$line" =~ ^``` ]]; then
+        if [[ "$line" =~ ^\`\`\` ]]; then
             if [[ "$in_code_block" == false ]]; then
                 in_code_block=true
-                code_block_type=$(echo "$line" | sed 's/^```//')
             else
                 in_code_block=false
-                code_block_type=""
             fi
             continue
         fi
@@ -32,8 +29,9 @@ generate_toc() {
         # Process headings
         if [[ "$line" =~ ^#+[[:space:]].* ]]; then
             local level="${line%%[^#]*}"
-            local heading="${line#$level }"
-            local anchor=$(echo "$heading" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9 -]//g' | sed 's/ /-/g')
+            local heading="${line#"$level" }"
+            local anchor
+            anchor=$(echo "$heading" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9 -]//g' | sed 's/ /-/g')
             local indent=""
 
             # Create indent based on heading level

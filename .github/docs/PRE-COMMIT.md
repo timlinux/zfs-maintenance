@@ -4,7 +4,8 @@ This document describes the comprehensive pre-commit hooks setup for ZFS Status 
 
 ## Overview
 
-The project uses [pre-commit](https://pre-commit.com/) framework with a comprehensive set of hooks that automatically check and fix common issues before code is committed. This ensures consistent code quality and prevents common mistakes from entering the repository.
+The project uses [pre-commit](https://pre-commit.com/) framework with a comprehensive set of hooks that automatically check and fix common issues before code
+is committed. This ensures consistent code quality and prevents common mistakes from entering the repository.
 
 ## Quick Setup
 

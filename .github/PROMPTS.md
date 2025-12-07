@@ -11,7 +11,8 @@ This session involved creating a complete ZFS monitoring and maintenance tool wi
 ### 1. Initial Project Request
 
 ```
-I am running zfs on this system. Using go and ice, write a nice status reporting panel with health and system status indicators as well as utilities for maintaining my filesystem in good health. All of the environment should be setup using a nix flake with clearly documented usage patterns
+I am running zfs on this system. Using go and ice, write a nice status reporting panel with health and system status indicators as well as
+utilities for maintaining my filesystem in good health. All of the environment should be setup using a nix flake with clearly documented usage patterns
 ```
 
 ### 2. Testing the Application
@@ -23,7 +24,7 @@ lets try it ouy
 ### 3. Documentation Request
 
 ```
-make a readme.md with a beautiful logo, strapline, one paragraph summary and useage quickstart
+make a readme.md with a beautiful logo, strapline, one paragraph summary and usage quickstart
 ```
 
 ### 4. Documentation Organization
@@ -181,4 +182,5 @@ The end result is a professional-grade open source project that would typically 
 
 ---
 
-*This document serves as both a record of the development process and a guide for similar projects. The simple, focused prompts demonstrate how to effectively collaborate with AI development tools to create comprehensive software solutions.*
+*This document serves as both a record of the development process and a guide for similar projects. The simple, focused prompts demonstrate how to
+effectively collaborate with AI development tools to create comprehensive software solutions.*

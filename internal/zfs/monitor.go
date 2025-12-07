@@ -36,11 +36,28 @@ func (m *Monitor) GetSystemInfo() (*models.SystemInfo, error) {
 		return nil, fmt.Errorf("failed to get I/O stats: %w", err)
 	}
 
+	snapshots, err := m.GetSnapshots()
+	if err != nil {
+		return nil, fmt.Errorf("failed to get snapshots: %w", err)
+	}
+
+	bookmarks, err := m.GetBookmarks()
+	if err != nil {
+		return nil, fmt.Errorf("failed to get bookmarks: %w", err)
+	}
+
+	snapshotSummary := m.generateSnapshotSummary(snapshots)
+	bookmarkSummary := m.generateBookmarkSummary(bookmarks)
+
 	return &models.SystemInfo{
-		Pools:       pools,
-		Filesystems: filesystems,
-		IOStats:     ioStats,
-		LastRefresh: time.Now(),
+		Pools:           pools,
+		Filesystems:     filesystems,
+		IOStats:         ioStats,
+		Snapshots:       snapshots,
+		Bookmarks:       bookmarks,
+		SnapshotSummary: snapshotSummary,
+		BookmarkSummary: bookmarkSummary,
+		LastRefresh:     time.Now(),
 	}, nil
 }
 
@@ -343,4 +360,230 @@ func (m *Monitor) parseSize(sizeStr string) uint64 {
 	}
 
 	return 0
+}
+
+func (m *Monitor) GetSnapshots() ([]models.Snapshot, error) {
+	cmd := exec.Command("zfs", "list", "-H", "-t", "snapshot", "-o", "name,used,refer,creation,clones")
+	output, err := cmd.Output()
+	if err != nil {
+		return nil, fmt.Errorf("failed to run zfs list snapshots: %w", err)
+	}
+
+	return m.parseSnapshots(string(output))
+}
+
+func (m *Monitor) GetBookmarks() ([]models.Bookmark, error) {
+	cmd := exec.Command("zfs", "list", "-H", "-t", "bookmark", "-o", "name,creation")
+	output, err := cmd.Output()
+	if err != nil {
+		// Bookmarks might not be supported or no bookmarks exist
+		return []models.Bookmark{}, nil
+	}
+
+	return m.parseBookmarks(string(output))
+}
+
+func (m *Monitor) parseSnapshots(output string) ([]models.Snapshot, error) {
+	var snapshots []models.Snapshot
+	scanner := bufio.NewScanner(strings.NewReader(output))
+
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		if line == "" {
+			continue
+		}
+
+		parts := strings.Split(line, "\t")
+		if len(parts) < 4 {
+			continue
+		}
+
+		// Parse snapshot name (dataset@snapshot)
+		fullName := parts[0]
+		nameParts := strings.Split(fullName, "@")
+		if len(nameParts) != 2 {
+			continue
+		}
+
+		// Parse creation time
+		creationTime, err := time.Parse("Mon Jan _2 15:04 2006", parts[3])
+		if err != nil {
+			// Try alternative format
+			creationTime, err = time.Parse("Mon Jan _2 2006", parts[3])
+			if err != nil {
+				creationTime = time.Now() // fallback
+			}
+		}
+
+		// Parse clones
+		var clones []string
+		if len(parts) > 4 && parts[4] != "-" {
+			clones = strings.Split(parts[4], ",")
+		}
+
+		snapshot := models.Snapshot{
+			Name:         nameParts[1],
+			Dataset:      nameParts[0],
+			Used:         m.parseSize(parts[1]),
+			Refer:        m.parseSize(parts[2]),
+			Created:      creationTime,
+			LastAccessed: time.Now(), // We don't have this info from zfs list
+			Clones:       clones,
+			Properties:   make(map[string]string),
+		}
+
+		snapshots = append(snapshots, snapshot)
+	}
+
+	return snapshots, scanner.Err()
+}
+
+func (m *Monitor) parseBookmarks(output string) ([]models.Bookmark, error) {
+	var bookmarks []models.Bookmark
+	scanner := bufio.NewScanner(strings.NewReader(output))
+
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		if line == "" {
+			continue
+		}
+
+		parts := strings.Split(line, "\t")
+		if len(parts) < 2 {
+			continue
+		}
+
+		// Parse bookmark name (dataset#bookmark)
+		fullName := parts[0]
+		nameParts := strings.Split(fullName, "#")
+		if len(nameParts) != 2 {
+			continue
+		}
+
+		// Parse creation time
+		creationTime, err := time.Parse("Mon Jan _2 15:04 2006", parts[1])
+		if err != nil {
+			// Try alternative format
+			creationTime, err = time.Parse("Mon Jan _2 2006", parts[1])
+			if err != nil {
+				creationTime = time.Now() // fallback
+			}
+		}
+
+		bookmark := models.Bookmark{
+			Name:      nameParts[1],
+			Dataset:   nameParts[0],
+			Created:   creationTime,
+			CreatedTX: 0, // We would need additional command to get transaction ID
+		}
+
+		bookmarks = append(bookmarks, bookmark)
+	}
+
+	return bookmarks, scanner.Err()
+}
+
+func (m *Monitor) generateSnapshotSummary(snapshots []models.Snapshot) models.SnapshotSummary {
+	summary := models.SnapshotSummary{
+		TotalSnapshots: uint64(len(snapshots)),
+		ByDataset:      make(map[string]models.SnapshotStats),
+	}
+
+	if len(snapshots) == 0 {
+		return summary
+	}
+
+	var totalSpace uint64
+	oldest := snapshots[0].Created
+	newest := snapshots[0].Created
+
+	// Group by dataset and calculate statistics
+	for _, snapshot := range snapshots {
+		totalSpace += snapshot.Used
+
+		// Track oldest and newest
+		if snapshot.Created.Before(oldest) {
+			oldest = snapshot.Created
+		}
+		if snapshot.Created.After(newest) {
+			newest = snapshot.Created
+		}
+
+		// Update dataset statistics
+		stats, exists := summary.ByDataset[snapshot.Dataset]
+		if !exists {
+			stats = models.SnapshotStats{
+				Oldest: snapshot.Created,
+				Newest: snapshot.Created,
+			}
+		}
+
+		stats.Count++
+		stats.TotalSpace += snapshot.Used
+
+		if snapshot.Created.Before(stats.Oldest) {
+			stats.Oldest = snapshot.Created
+		}
+		if snapshot.Created.After(stats.Newest) {
+			stats.Newest = snapshot.Created
+		}
+
+		summary.ByDataset[snapshot.Dataset] = stats
+	}
+
+	summary.TotalSpace = totalSpace
+	summary.OldestSnapshot = oldest
+	summary.NewestSnapshot = newest
+
+	return summary
+}
+
+func (m *Monitor) generateBookmarkSummary(bookmarks []models.Bookmark) models.BookmarkSummary {
+	summary := models.BookmarkSummary{
+		TotalBookmarks: uint64(len(bookmarks)),
+		ByDataset:      make(map[string]models.BookmarkStats),
+	}
+
+	if len(bookmarks) == 0 {
+		return summary
+	}
+
+	oldest := bookmarks[0].Created
+	newest := bookmarks[0].Created
+
+	// Group by dataset and calculate statistics
+	for _, bookmark := range bookmarks {
+		// Track oldest and newest
+		if bookmark.Created.Before(oldest) {
+			oldest = bookmark.Created
+		}
+		if bookmark.Created.After(newest) {
+			newest = bookmark.Created
+		}
+
+		// Update dataset statistics
+		stats, exists := summary.ByDataset[bookmark.Dataset]
+		if !exists {
+			stats = models.BookmarkStats{
+				Oldest: bookmark.Created,
+				Newest: bookmark.Created,
+			}
+		}
+
+		stats.Count++
+
+		if bookmark.Created.Before(stats.Oldest) {
+			stats.Oldest = bookmark.Created
+		}
+		if bookmark.Created.After(stats.Newest) {
+			stats.Newest = bookmark.Created
+		}
+
+		summary.ByDataset[bookmark.Dataset] = stats
+	}
+
+	summary.OldestBookmark = oldest
+	summary.NewestBookmark = newest
+
+	return summary
 }

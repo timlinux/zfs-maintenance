@@ -49,7 +49,6 @@ check_markdown_file() {
 
         # Extract markdown links [text](url)
         while [[ "$line" =~ \[([^\]]*)\]\(([^\)]+)\) ]]; do
-            local link_text="${BASH_REMATCH[1]}"
             local url="${BASH_REMATCH[2]}"
 
             # Skip relative file paths that exist
@@ -66,7 +65,9 @@ check_markdown_file() {
             fi
 
             # Remove this match and continue searching
-            line="${line/${BASH_REMATCH[0]}/}"
+            if [[ -n "${BASH_REMATCH[0]:-}" ]]; then
+                line="${line/${BASH_REMATCH[0]}/}"
+            fi
         done
 
         # Extract HTML links <a href="url"> - use simpler regex
@@ -79,7 +80,9 @@ check_markdown_file() {
                 fi
             fi
 
-            line="${line/${BASH_REMATCH[0]}/}"
+            if [[ -n "${BASH_REMATCH[0]:-}" ]]; then
+                line="${line/${BASH_REMATCH[0]}/}"
+            fi
         done
 
         # Extract bare URLs
@@ -90,7 +93,9 @@ check_markdown_file() {
                 file_exit_code=1
             fi
 
-            line="${line/${BASH_REMATCH[0]}/}"
+            if [[ -n "${BASH_REMATCH[0]:-}" ]]; then
+                line="${line/${BASH_REMATCH[0]}/}"
+            fi
         done
 
     done < "$file"

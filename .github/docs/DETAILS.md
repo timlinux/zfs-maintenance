@@ -31,17 +31,20 @@ The application provides four main views:
 ### Using Nix (Recommended)
 
 1. Clone the repository:
+
    ```bash
    git clone <repository-url>
    cd zfs-status-panel
    ```
 
 2. Enter the development environment:
+
    ```bash
    nix develop
    ```
 
 3. Build and run:
+
    ```bash
    make build
    sudo ./build/zfs-status-panel
@@ -52,10 +55,13 @@ The application provides four main views:
 1. Install Go 1.21+
 2. Install ZFS utilities
 3. Build the application:
+
    ```bash
    go build -o zfs-status-panel .
    ```
+
 4. Run with appropriate privileges:
+
    ```bash
    sudo ./zfs-status-panel
    ```
@@ -119,12 +125,14 @@ zfs-status-panel/
 ### Tabs Overview
 
 #### 1. Overview Tab
+
 - System-wide ZFS status summary
 - Pool health at a glance
 - I/O statistics
 - Recent activity indicators
 
 #### 2. Pools Tab
+
 - Detailed pool status information
 - Capacity usage with visual indicators
 - Health metrics (read/write/checksum errors)
@@ -132,12 +140,14 @@ zfs-status-panel/
 - Device information
 
 #### 3. Filesystems Tab
+
 - All ZFS filesystems and datasets
 - Usage statistics
 - Mount points
 - Available space
 
 #### 4. Maintenance Tab
+
 - Pool maintenance operations
 - Scrub management
 - Trim operations
@@ -156,6 +166,7 @@ The application monitors and parses output from:
 ## Maintenance Operations
 
 ### Scrubbing
+
 Scrubbing verifies data integrity by reading all data blocks and checking checksums:
 
 ```bash
@@ -167,6 +178,7 @@ sudo zpool scrub -s <pool-name>
 ```
 
 ### Trimming
+
 Trimming helps with SSD performance by informing the storage device which blocks are no longer in use:
 
 ```bash
@@ -175,6 +187,7 @@ sudo zpool trim <pool-name>
 ```
 
 ### Error Clearing
+
 Clear transient errors after resolving underlying issues:
 
 ```bash
@@ -209,11 +222,14 @@ strip zfs-status-panel
 The application uses sane defaults but can be customized:
 
 ### Update Intervals
+
 - Data refresh: 5 seconds (automatic)
 - Manual refresh: `r` key
 
 ### Privileges
+
 The application requires root privileges for:
+
 - Reading ZFS status information
 - Performing maintenance operations (scrub, trim)
 - Clearing pool errors
@@ -223,21 +239,27 @@ For read-only monitoring, you can run without root, but maintenance features wil
 ## Troubleshooting
 
 ### Permission Denied
+
 ```
 Error: insufficient privileges: ZFS commands require root access
 ```
+
 **Solution**: Run with `sudo` or as root user.
 
 ### ZFS Not Found
+
 ```
 Error: failed to run zpool status: executable file not found
 ```
+
 **Solution**: Ensure ZFS utilities are installed:
+
 - Ubuntu/Debian: `apt install zfsutils-linux`
 - RHEL/CentOS: `dnf install zfs`
 - NixOS: Add `boot.supportedFilesystems = [ "zfs" ];` to configuration
 
 ### Build Issues
+
 If you encounter build issues:
 
 1. Ensure Go 1.21+ is installed
@@ -245,6 +267,7 @@ If you encounter build issues:
 3. Check that all required system packages are available
 
 ### UI Display Issues
+
 - Ensure terminal supports colors and has sufficient size (min 80x24)
 - Some terminal emulators may have rendering issues with complex layouts
 

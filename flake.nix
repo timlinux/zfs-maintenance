@@ -15,9 +15,9 @@
           pname = "zfs-status-panel";
           version = "0.1.0";
 
-          src = ./.;
+          src = ./.; # Include all files, even untracked ones for development
 
-          vendorHash = null;
+          vendorHash = "sha256-q5LJKVMy1Hq+RFLq/utl9CGPyIoBddeRH15J9qNXGNw="; # pragma: allowlist secret
 
           buildInputs = with pkgs; [
             zfs
@@ -85,7 +85,11 @@
             echo "  go run .          - Run the application"
             echo "  go test ./...     - Run tests"
             echo "  go mod tidy       - Clean up dependencies"
-            echo "  make build        - Build the application"
+            echo ""
+            echo "Build commands:"
+            echo "  make build        - Build with Go (./build/zfs-status-panel)"
+            echo "  make nix-build    - Build with Nix (./build/zfs-status-panel)"
+            echo "  nix run .#build   - Build with Nix directly"
             echo "  make install      - Install the application"
             echo ""
             echo "Pre-commit hooks:"
@@ -106,6 +110,28 @@
         apps.default = {
           type = "app";
           program = "${zfs-status-panel}/bin/zfs-status-panel";
+        };
+
+        apps.build = {
+          type = "app";
+          program = "${pkgs.writeShellScript "nix-build-local" ''
+            set -e
+            export PATH=${pkgs.lib.makeBinPath [ pkgs.go pkgs.gcc pkgs.pkg-config pkgs.zfs ]}:$PATH
+            export CGO_ENABLED=1
+
+            echo "🔨 Building ZFS Status Panel with Nix..."
+
+            # Create build directory
+            mkdir -p build
+
+            # Build with Go using Nix environment
+            go build -o build/zfs-status-panel .
+
+            echo "✅ Build complete! Binary available at: build/zfs-status-panel"
+            echo "📦 File info:"
+            ls -la build/zfs-status-panel
+            echo "🚀 Run with: ./build/zfs-status-panel"
+          ''}";
         };
       }
     );

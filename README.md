@@ -42,13 +42,16 @@ Latest development artifacts from the main branch:
 
 ```bash
 # Using Nix (recommended)
-nix develop
-make build
+nix run .#build
 sudo ./build/zfs-status-panel
 
-# Manual installation
-go build -o zfs-status-panel .
-sudo ./zfs-status-panel
+# Using Make
+make nix-build
+sudo ./build/zfs-status-panel
+
+# Manual Go build
+make build
+sudo ./build/zfs-status-panel
 
 # Install from release
 curl -L https://github.com/your-username/zfs-status-panel/releases/latest/download/zfs-status-panel-linux-amd64.tar.gz | tar xz
@@ -67,4 +70,4 @@ sudo ./zfs-status-panel-linux-amd64
 
 ---
 
-📚 **[Full Documentation](.github/README.md)** | 🐛 **[Report Issue](.github/ISSUE_TEMPLATE/bug_report.md)** | 💡 **[Feature Request](.github/ISSUE_TEMPLATE/feature_request.md)**
+📚 **[Full Documentation](.github/README.md)** | 🔨 **[Build Guide](.github/docs/BUILD.md)** | 🐛 **[Report Issue](.github/ISSUE_TEMPLATE/bug_report.md)** | 💡 **[Feature Request](.github/ISSUE_TEMPLATE/feature_request.md)**

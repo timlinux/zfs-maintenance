@@ -22,6 +22,7 @@ Instead, please report them via:
 ### What to Include
 
 Please include the following information in your report:
+
 - Description of the vulnerability
 - Steps to reproduce the issue
 - Potential impact
@@ -46,6 +47,7 @@ ZFS Status Panel handles sensitive system information and requires elevated priv
 ### Responsible Disclosure
 
 We follow responsible disclosure practices:
+
 - Security issues will be fixed before public disclosure
 - Credit will be given to security researchers who report issues responsibly
 - Public disclosure will be coordinated with the reporter
@@ -53,6 +55,7 @@ We follow responsible disclosure practices:
 ### Security Best Practices
 
 When using ZFS Status Panel:
+
 - Only run with necessary privileges
 - Use in trusted environments
 - Keep the application updated

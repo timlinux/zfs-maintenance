@@ -5,6 +5,7 @@ Thank you for your interest in contributing to ZFS Status Panel! 🎉
 ## 🚀 Quick Start for Contributors
 
 ### Prerequisites
+
 - [Nix](https://nixos.org/download.html) (recommended) or Go 1.21+
 - ZFS-enabled system for testing
 - Git
@@ -42,12 +43,14 @@ make format
 ## 📋 How to Contribute
 
 ### 1. 🐛 Reporting Bugs
+
 - Use the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md)
 - Include ZFS configuration details
 - Provide reproduction steps
 - Check for existing issues first
 
 ### 2. 💡 Suggesting Features
+
 - Use the [feature request template](.github/ISSUE_TEMPLATE/feature_request.md)
 - Explain the use case and benefits
 - Consider ZFS compatibility requirements
@@ -56,12 +59,14 @@ make format
 ### 3. 🔧 Code Contributions
 
 #### Branch Strategy
+
 - `main`: Stable releases
 - `develop`: Integration branch for new features
 - `feature/issue-123-description`: Feature branches
 - `bugfix/issue-456-description`: Bug fix branches
 
 #### Pull Request Process
+
 1. Fork the repository
 2. Create a feature branch from `develop`
 3. Make your changes
@@ -72,6 +77,7 @@ make format
 ## 🎯 Development Guidelines
 
 ### Code Style
+
 - Follow Go best practices and idioms
 - Use `go fmt` for formatting
 - Run `golangci-lint` before submitting
@@ -79,18 +85,21 @@ make format
 - Keep functions focused and testable
 
 ### Testing
+
 - Write unit tests for new functionality
 - Test with real ZFS pools when possible
 - Include error case testing
 - Aim for good test coverage
 
 ### Documentation
+
 - Update README for user-facing changes
 - Add inline comments for complex code
 - Update help text and command descriptions
 - Include usage examples
 
 ### UI/UX Guidelines
+
 - Maintain consistent keyboard navigation
 - Use color coding for status indicators
 - Ensure responsive design for different terminal sizes
@@ -113,6 +122,7 @@ zfs-status-panel/
 ## 🧪 Testing Guidelines
 
 ### Unit Tests
+
 ```bash
 # Run all tests
 go test ./...
@@ -125,12 +135,15 @@ go test ./internal/zfs
 ```
 
 ### Integration Tests
+
 Test with actual ZFS pools when possible:
+
 - Create test pools with `zpool create`
 - Test error conditions safely
 - Clean up test resources
 
 ### UI Testing
+
 - Test in different terminal sizes
 - Verify keyboard navigation
 - Test with various ZFS configurations
@@ -139,7 +152,9 @@ Test with actual ZFS pools when possible:
 ## 📚 ZFS Knowledge Requirements
 
 ### Essential ZFS Commands
+
 Contributors should be familiar with:
+
 - `zpool status` - Pool health and configuration
 - `zfs list` - Dataset information
 - `zpool iostat` - I/O statistics
@@ -147,6 +162,7 @@ Contributors should be familiar with:
 - `zpool trim` - SSD optimization
 
 ### ZFS Concepts
+
 - Pools, vdevs, and datasets
 - RAID-Z configurations
 - Scrubbing and resilvering
@@ -156,6 +172,7 @@ Contributors should be familiar with:
 ## 🔍 Code Review Checklist
 
 ### For Reviewers
+
 - [ ] Code follows Go best practices
 - [ ] Tests are comprehensive and pass
 - [ ] Documentation is updated
@@ -165,6 +182,7 @@ Contributors should be familiar with:
 - [ ] ZFS compatibility verified
 
 ### For Contributors
+
 - [ ] Self-review completed
 - [ ] Tests written and passing
 - [ ] Documentation updated
@@ -175,13 +193,16 @@ Contributors should be familiar with:
 ## 🚢 Release Process
 
 ### Version Numbering
+
 We follow [Semantic Versioning](https://semver.org/):
+
 - `MAJOR.MINOR.PATCH`
 - Breaking changes increment MAJOR
 - New features increment MINOR
 - Bug fixes increment PATCH
 
 ### Release Checklist
+
 1. Update version in `flake.nix`
 2. Update CHANGELOG.md
 3. Create release tag
@@ -190,12 +211,14 @@ We follow [Semantic Versioning](https://semver.org/):
 ## 🤝 Community Guidelines
 
 ### Code of Conduct
+
 - Be respectful and inclusive
 - Focus on constructive feedback
 - Help newcomers learn
 - Celebrate contributions
 
 ### Communication
+
 - Use GitHub issues for bug reports and features
 - Use discussions for questions and ideas
 - Be clear and concise in communications
@@ -204,6 +227,7 @@ We follow [Semantic Versioning](https://semver.org/):
 ## 💝 Recognition
 
 Contributors are recognized in:
+
 - GitHub contributors list
 - Release notes for significant contributions
 - Special mentions for first-time contributors

@@ -18,7 +18,9 @@
 
 > **Monitor. Maintain. Master your ZFS infrastructure.**
 
-ZFS Status Panel is a powerful, terminal-based monitoring and maintenance tool that transforms complex ZFS command-line operations into an intuitive, real-time dashboard. Built with Go and Bubble Tea, it provides comprehensive health monitoring, interactive maintenance utilities, and beautiful visualizations for your ZFS pools and filesystems—all from the comfort of your terminal.
+ZFS Status Panel is a powerful, terminal-based monitoring and maintenance tool that transforms complex ZFS command-line operations into an intuitive,
+real-time dashboard. Built with Go and Bubble Tea, it provides comprehensive health monitoring, interactive maintenance utilities, and beautiful
+visualizations for your ZFS pools and filesystems—all from the comfort of your terminal.
 
 ## ⚡ Quick Start
 
